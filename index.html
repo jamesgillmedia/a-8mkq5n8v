@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0b0d">
+<title>Vancouver Archives · Roads Not Taken</title>
+<link rel="preload" href="data/index.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/archive.css?v=c1">
+</head>
+<body>
+<div id="vp" aria-label="Early Vancouver photographs from the City of Vancouver Archives, oldest first. Drag to move, pinch or scroll to zoom, tap a box to lift it out.">
+  <canvas id="cv"></canvas>
+</div>
+
+<div class="chrome" id="chrome">
+<header class="top">
+  <h1 class="brand" title="Vancouver Archives · Roads Not Taken">vancouver&nbsp;archives</h1>
+  <p class="count" id="count"></p>
+  <nav class="modes" aria-label="Order">
+    <button type="button" data-mode="film" aria-pressed="false">by decade</button>
+    <button type="button" data-mode="all" aria-pressed="true">continuous</button>
+  </nav>
+  <nav class="modes boxsw" aria-label="Boxes">
+    <button type="button" data-boxes="boxes" aria-pressed="true">boxes</button>
+    <button type="button" data-boxes="dim" aria-pressed="false">dim</button>
+    <button type="button" data-boxes="hide" aria-pressed="false">hide</button>
+  </nav>
+  <button type="button" class="filmsbtn" id="filmsbtn" aria-expanded="false">decades</button>
+</header>
+<div class="filters" id="filters">
+  <div class="filter-row">
+    <details class="cabin-dd" id="cabinwrap">
+      <summary id="cabinsum">Places</summary>
+      <div class="cabin-panel" id="cabinpanel">
+        <input type="search" id="cabinfind" placeholder="Find a place" autocomplete="off" aria-label="Find a place">
+        <ol id="cabinlist"></ol>
+      </div>
+    </details>
+    <input type="search" id="q" placeholder="Keywords, titles, years, codes" autocomplete="off" aria-label="Keyword search">
+    <button type="button" id="clearf" class="q">clear</button>
+    <button type="button" id="sugtog" class="q" aria-pressed="false" hidden>+</button>
+    <button type="button" id="subbtn" class="q" hidden>submit <span id="subn">0</span></button>
+    <button type="button" id="aboutbtn" class="q" aria-label="About and credits">?</button>
+  </div>
+  <div class="chips" id="chips" role="list" aria-label="Suggested filters"></div>
+</div>
+</div>
+
+<aside class="films" id="films" hidden>
+  <ol id="filmlist"></ol>
+</aside>
+
+<div class="corner">
+  <button type="button" id="fit" class="q" aria-label="Whole field">whole field</button>
+  <span class="lvl" id="lvl" aria-hidden="true"></span>
+</div>
+
+<div id="lt" class="lt" hidden role="dialog" aria-modal="true" aria-label="Frame">
+  <div class="lt-bg" id="ltbg"></div>
+  <figure class="lt-fig" id="ltfig">
+    <span class="lt-tag" id="lttag"></span>
+    <div class="lt-box" id="ltbox"><img id="ltlo" alt=""><img id="lthi" alt=""></div>
+    <figcaption class="lt-cap">
+      <span class="lt-num" id="ltnum"></span>
+      <span class="lt-title"><button type="button" id="lttitle" title="Highlight this film's boxes"></button></span>
+      <span class="lt-tc" id="lttc"></span>
+      <span class="lt-tags" id="lttags"></span>
+      <span class="lt-item" id="ltitem"></span>
+      <span class="lt-credit" id="ltcredit"></span>
+      <span class="lt-links"><a id="ltrec" target="_blank" rel="noopener">archives record ↗</a><a id="ltcom" class="sub" target="_blank" rel="noopener">file &amp; licence ↗</a></span>
+    </figcaption>
+  </figure>
+  <button type="button" class="lt-nav prev" id="ltprev" aria-label="Previous frame">&#8249;</button>
+  <button type="button" class="lt-nav next" id="ltnext" aria-label="Next frame">&#8250;</button>
+  <button type="button" class="lt-x" id="ltx" aria-label="Back to the index">&#215;</button>
+  <button type="button" class="lt-add" id="ltadd" hidden>add tag</button>
+  <form class="addp" id="addp" hidden autocomplete="off"><select id="addcabin"><option value=""></option></select><input id="addtag"><input id="addnote"><input id="addby"><button type="button" id="addx">x</button></form>
+</div>
+
+<div class="sheet" id="subsheet" hidden role="dialog" aria-modal="true" aria-label="Submit additions">
+  <div class="sheet-in">
+    <h2>Submit your additions</h2>
+    <p>These go to the archive’s editor as a GitHub issue (you need a free GitHub account), or by email. Nothing is sent until you press a button there, and an editor approves each one before it is added.</p>
+    <textarea id="subjson" readonly rows="8" aria-label="Your additions as JSON"></textarea>
+    <p class="row"><a class="q" id="subgh" target="_blank" rel="noopener">open GitHub issue</a><a class="q" id="submail">email instead</a><button type="button" class="q" id="subcopy">copy JSON</button><button type="button" class="q" id="subclose">close</button></p>
+    <p class="m" id="submsg"></p>
+  </div>
+</div>
+<div class="sheet" id="aboutsheet" hidden role="dialog" aria-modal="true" aria-label="About and credits">
+  <div class="sheet-in">
+    <h2>Roads Not Taken · early Vancouver, oldest first</h2>
+    <p>Photographs held by the City of Vancouver Archives, from the 1860s through the 1920s, sorted by date. Each picture carries its reference code and credit, with a link back to the Archives’ own record.</p>
+    <p class="m">Credit: City of Vancouver Archives, reference code, photographer where known. Web-size copies of the Archives’ public-domain scans, via their Wikimedia Commons copies (each file’s licence is linked). The Archives charges no fee and needs no permission to use public-domain material. Source and terms: <a href="https://vancouver.ca/your-government/get-a-copy-of-an-archival-record.aspx" target="_blank" rel="noopener">vancouver.ca</a> · <a href="https://searcharchives.vancouver.ca/" target="_blank" rel="noopener">searcharchives.vancouver.ca</a></p>
+    <p class="row"><button type="button" class="q" id="aboutclose">close</button></p>
+  </div>
+</div>
+
+<script src="js/archive.js?v=c1"></script>
+</body>
+</html>
