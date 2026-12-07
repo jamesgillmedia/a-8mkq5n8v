@@ -333,7 +333,13 @@ vp.addEventListener('wheel', e => {
 }, { passive: false });
 vp.addEventListener('dblclick', e => e.preventDefault());
 function onSafariGesture(e) {
-  e.preventDefault(); // same as pre-fix: block Safari page-zoom
+  // The viewer owns pinch only on the field and on the lifted frame; everywhere else
+  // (header, filters, panels, captions) Safari's native pinch-zoom stays unlocked.
+  const tgt = e.target, liftOpen = !$('lt').hidden;
+  const own = (tgt && tgt.closest && (tgt.closest('#vp') || tgt.closest('#lt'))) || (liftOpen && !tgt);
+  if (!own && e.type === 'gesturestart') { onSafariGesture.native = true; return; }
+  if (onSafariGesture.native) { if (e.type === 'gestureend') onSafariGesture.native = false; return; }
+  e.preventDefault(); // viewer pinch: block Safari page-zoom here only
   if (e.type === 'gesturestart') {
     sw = null;
     multiTouch = true;
