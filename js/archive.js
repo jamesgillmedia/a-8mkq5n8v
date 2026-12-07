@@ -452,7 +452,7 @@ function closeLift(fromPop) {
 $('ltx').onclick = () => closeLift(); $('ltbg').onclick = () => closeLift();
 $('ltprev').onclick = () => step(-1); $('ltnext').onclick = () => step(1);
 $('lttitle').onclick = () => { setHi(hi === F[cur].f ? null : F[cur].f); $('lttitle').setAttribute('aria-pressed', hi === F[cur].f ? 'true' : 'false'); };
-/* Quick scrub on the lifted frame, ported from Safelight tools-02/js/archive.js
+/* Quick scrub on the lifted frame
    (open-frame drag: the reel player's feel — one frame every 12 px after a 10 px
    horizontal start). Scrubs the current filtered set, in page/gallery order.
    Wheel steps nearby frames on desktop; arrows already call step(). */
