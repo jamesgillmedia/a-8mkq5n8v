@@ -333,13 +333,7 @@ vp.addEventListener('wheel', e => {
 }, { passive: false });
 vp.addEventListener('dblclick', e => e.preventDefault());
 function onSafariGesture(e) {
-  // The viewer owns pinch only on the field and on the lifted frame; everywhere else
-  // (header, filters, panels, captions) Safari's native pinch-zoom stays unlocked.
-  const tgt = e.target, liftOpen = !$('lt').hidden;
-  const own = (tgt && tgt.closest && (tgt.closest('#vp') || tgt.closest('#lt'))) || (liftOpen && !tgt);
-  if (!own && e.type === 'gesturestart') { onSafariGesture.native = true; return; }
-  if (onSafariGesture.native) { if (e.type === 'gestureend') onSafariGesture.native = false; return; }
-  e.preventDefault(); // viewer pinch: block Safari page-zoom here only
+  e.preventDefault(); // same as pre-fix: block Safari page-zoom
   if (e.type === 'gesturestart') {
     sw = null;
     multiTouch = true;
@@ -367,9 +361,16 @@ function visPort() {
   if (vv && vv.height) return { w: vv.width, h: vv.height, x: vv.offsetLeft || 0, y: vv.offsetTop || 0 };
   return { w: innerWidth, h: innerHeight, x: 0, y: 0 };
 }
+const FITK = 'cva-fit'; let fitMode = false;
+try { fitMode = localStorage.getItem(FITK) === '1'; } catch (e) {}
+function applyFit() {
+  lt.classList.toggle('fit', fitMode);
+  const b = $('ltfit'); if (b) b.setAttribute('aria-pressed', String(fitMode));
+}
 function liftTarget(g) {
   const x = F[g]; const ar = (x.w && x.h) ? x.w / x.h : 16 / 9;
   const vp = visPort();
+  if (fitMode) return { w: vp.w, h: vp.h, x: vp.x, y: vp.y }; // whole image, letterboxed by object-fit:contain
   const narrow = vp.w < 560;
   const chrome = $('chrome');
   const cr = chrome ? chrome.getBoundingClientRect() : { bottom: TOP || 46 };
@@ -455,6 +456,11 @@ function closeLift(fromPop) {
   if (!fromPop) { if (pushed) { pushed = false; history.back(); } else history.replaceState(null, '', location.pathname + location.search + hashFor(0)); }
   else pushed = false;
 }
+applyFit();
+$('ltfit').onclick = () => {
+  fitMode = !fitMode; try { localStorage.setItem(FITK, fitMode ? '1' : '0'); } catch (e) {}
+  applyFit(); if (cur >= 0) placeLift(false);
+};
 $('ltx').onclick = () => closeLift(); $('ltbg').onclick = () => closeLift();
 $('ltprev').onclick = () => step(-1); $('ltnext').onclick = () => step(1);
 $('lttitle').onclick = () => { setHi(hi === F[cur].f ? null : F[cur].f); $('lttitle').setAttribute('aria-pressed', hi === F[cur].f ? 'true' : 'false'); };

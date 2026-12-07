@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0a0b0d">
 <title>Vancouver Archives · Roads Not Taken</title>
 <link rel="preload" href="data/index.json" as="fetch" crossorigin>
@@ -74,6 +74,7 @@
   </figure>
   <button type="button" class="lt-nav prev" id="ltprev" aria-label="Previous frame">&#8249;</button>
   <button type="button" class="lt-nav next" id="ltnext" aria-label="Next frame">&#8250;</button>
+  <button type="button" class="lt-fit" id="ltfit" aria-pressed="false" aria-label="Fit whole image to screen" title="Fit whole image to screen">fit</button>
   <button type="button" class="lt-x" id="ltx" aria-label="Back to the index">&#215;</button>
   <button type="button" class="lt-add" id="ltadd" hidden>add tag</button>
   <form class="addp" id="addp" hidden autocomplete="off"><select id="addcabin"><option value=""></option></select><input id="addtag"><input id="addnote"><input id="addby"><button type="button" id="addx">x</button></form>
