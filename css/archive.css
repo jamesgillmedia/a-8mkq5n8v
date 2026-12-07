@@ -209,3 +209,5 @@ body.lt-zoom-hide .lt-add{
 .lt-cap .lt-tags{order:4;flex:1 1 100%;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .lt-cap .lt-tags::-webkit-scrollbar{display:none}
 .lt-cap .lt-tags .tg{flex:0 0 auto}
+.lt-cap{left:50%;right:auto;width:max(100%,min(560px,calc(100vw - 32px)));transform:translateX(-50%)}
+.lt-tc{line-height:1.35}

@@ -409,7 +409,7 @@ function fillLift() {
   $('lttc').textContent = x.tc;
   $('ltitem').textContent = x.title;
   $('ltcredit').textContent = x.credit + (x.lic ? ' · ' + x.lic : '');
-  $('ltrec').href = x.rec; $('ltcom').href = x.page;
+  $('ltrec').href = x.rec; $('ltcom').hidden = !x.page; if (x.page) $('ltcom').href = x.page;
   fig.setAttribute('aria-label', x.title + ', ' + x.tc);
   preloadNeighbours(cur);
   renderTags();
